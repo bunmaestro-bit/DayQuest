@@ -1,0 +1,104 @@
+/* In-browser lessons and games. Builds on styles.css + app.css */
+.small{font-size:14px}
+.back{font-weight:800;color:var(--blue)}
+.picker{margin:14px 0 6px;max-width:320px}
+.count-line{margin-top:10px;font-weight:700}
+.progress-pill{display:inline-block;background:#fff;color:var(--blue);font-weight:800;padding:6px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(34,85,221,.12);margin:10px 0 18px}
+.progress-pill.done{background:#dff3e3;color:#1f6a2c}
+body.no-scroll{overflow:hidden}
+details summary{cursor:pointer}
+.game-link{display:block;color:var(--ink);transition:transform .2s}
+.game-link:hover{transform:translateY(-6px) rotate(-1deg)}
+.play-cta{display:inline-block;margin-top:12px;font-weight:800;color:var(--blue)}
+
+/* lesson grid */
+.lesson-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
+.lesson-cell{position:relative;background:#fff;border:0;border-radius:22px;box-shadow:var(--shadow);padding:16px 8px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s}
+.lesson-cell:hover{transform:translateY(-4px)}
+.lesson-cell:focus-visible,.answer:focus-visible,.round-btn:focus-visible{outline:4px solid rgba(34,85,221,.4);outline-offset:2px}
+.cell-label{font-weight:800}
+.big-text{font-family:'Baloo 2',sans-serif;font-size:44px;font-weight:800;line-height:1}
+.lesson-cell .tick{position:absolute;top:8px;right:10px;color:#fff;background:var(--green);width:22px;height:22px;border-radius:50%;font-size:13px;display:none;place-items:center;font-weight:800}
+.lesson-cell.is-learned .tick{display:grid}
+.cells-letters,.cells-numbers{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.cells-letters .lesson-cell,.cells-numbers .lesson-cell{min-height:92px}
+
+/* detail overlay */
+.overlay{position:fixed;inset:0;background:rgba(43,43,46,.55);display:grid;place-items:center;padding:16px;z-index:100;animation:fade .2s}
+.overlay[hidden]{display:none}
+.detail-card{position:relative;background:linear-gradient(180deg,var(--sky2),#fff);border-radius:32px;padding:56px 24px 28px;width:min(520px,100%);max-height:100%;overflow:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+.round-btn{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;font-weight:800;color:var(--blue);cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.detail-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;gap:6px}
+.huge-text{font-family:'Baloo 2',sans-serif;font-size:140px;font-weight:800;line-height:1;color:var(--blue)}
+.emoji-big{font-size:64px;line-height:1}
+.count-dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:300px}
+.count-dot{width:22px;height:22px;border-radius:50%;background:var(--orange);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.detail-name{font-family:'Baloo 2',sans-serif;font-size:42px;font-weight:800;line-height:1.1;margin-top:6px}
+.detail-caption{font-size:22px;font-weight:700;color:var(--muted);min-height:30px;margin-bottom:10px}
+.detail-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.detail-nav .btn{flex:1;border:0;cursor:pointer;font-size:17px;padding:12px 10px}
+.detail-nav .btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:0 6px 0 #17399b}
+#detail-speak{border:0;cursor:pointer;font-family:inherit}
+
+/* game */
+.game-stage{max-width:620px;margin:18px auto 0}
+.game-top{display:flex;align-items:center;gap:14px}
+.game-top h1{font-size:30px;margin:0}
+.game-top small{color:var(--muted);font-weight:700}
+.mascot{font-size:44px}
+.mascot.big{font-size:84px}
+.star-count{margin-left:auto;background:#fff;border-radius:999px;padding:6px 16px;font-weight:800;box-shadow:0 2px 8px rgba(34,85,221,.12)}
+.bar{height:10px;background:#dbe6f8;border-radius:999px;margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .3s}
+.question{font-size:clamp(26px,5vw,34px);text-align:center;margin:18px 0}
+.display-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);text-align:center;padding:20px;margin-bottom:18px;line-height:1.3}
+.display-card.md{font-size:44px;font-weight:800}
+.display-card.sm{font-size:38px}
+.answers{display:grid;gap:14px}
+.answers.cols-2{grid-template-columns:1fr 1fr}
+.answers.cols-4{grid-template-columns:repeat(4,1fr)}
+.answer{border:0;border-radius:20px;cursor:pointer;font:inherit;color:#1A1A1A;transition:transform .12s,background .15s;display:flex;align-items:center;justify-content:center}
+.answer:hover{transform:scale(1.03)}
+.answer.pal0{background:var(--cream)}.answer.pal1{background:#B9D3F0}.answer.pal2{background:var(--pink)}.answer.pal3{background:var(--lav)}
+.answer:not(.vis){min-height:76px;font-size:30px;font-weight:800;font-family:'Baloo 2',sans-serif}
+.answer.vis{background:#fff;min-height:150px;box-shadow:var(--shadow)}
+.answer.right{background:#8FD19E !important}
+.answer.wrong{background:#F3A6A6 !important}
+.answer.reveal{background:#8FD19E !important;animation:pulse .5s}
+.result-card{background:#fff;border-radius:32px;box-shadow:var(--shadow);text-align:center;padding:32px 24px}
+.result-card h1{font-size:40px;margin:6px 0}
+.stars-row{font-size:32px;letter-spacing:4px}
+.save-note{min-height:26px;font-weight:700;color:var(--muted);margin:10px 0}
+.save-note.ok{color:#1f6a2c}.save-note.bad{color:#a3261f}
+.result-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.result-actions .btn{border:0;cursor:pointer;font-family:inherit;font-size:17px}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.overlay,.detail-card,.answer.reveal{animation:none}.lesson-cell,.answer,.game-link{transition:none}}
+@media (max-width:760px){.cards4{grid-template-columns:1fr 1fr}.huge-text{font-size:110px}}
+@media (max-width:460px){.cards4{grid-template-columns:1fr}.answers.cols-4{grid-template-columns:1fr 1fr}}
+
+/* scores table (who scored) */
+.scores tr.me td{background:#f2f6ff}
+.scores td a{color:var(--blue)}
+.result-card .who{font-weight:800;color:var(--blue);font-size:20px}
+
+/* Owl Helper (Shape Hunt and Color Pop) */
+.owl-says{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-top:10px;text-align:center;font-weight:800;font-size:20px}
+.owl-says[hidden]{display:none}
+.answer.gone{opacity:.2;cursor:default;transform:none;box-shadow:none}
+#owl-help{border:0;cursor:pointer;font-family:inherit}
+#owl-help:disabled{opacity:.4;cursor:default}
+#owl-help.nudge{animation:wiggle 1s ease-in-out infinite}
+@keyframes wiggle{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){#owl-help.nudge{animation:none;outline:4px solid var(--blue)}}
+
+/* "Say your answer to the owl" button (Letter Match and Counting Quest) */
+.say-owl{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit}
+.say-owl-bird{display:inline-block;font-size:28px;line-height:1;transform-origin:50% 90%;animation:owl-bob 1.6s ease-in-out infinite}
+.say-owl[aria-pressed="true"] .say-owl-bird{animation:owl-listen .6s ease-in-out infinite}
+@keyframes owl-bob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-12deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-5px) rotate(12deg)}}
+@keyframes owl-listen{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.say-owl .say-owl-bird{animation:none}}

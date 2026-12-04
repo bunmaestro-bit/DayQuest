@@ -1,0 +1,24 @@
+{
+  "name": "DayQuest – learning adventures for kindergarten",
+  "short_name": "DayQuest",
+  "description": "Lessons, mini-games and progress tracking for kindergarten teachers and learners.",
+  "start_url": "./index.php?page=dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F6FF",
+  "theme_color": "#2255DD",
+  "lang": "en",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "related_applications": [{ "platform": "webapp", "url": "manifest.webmanifest" }],
+  "shortcuts": [
+    { "name": "Lessons",    "url": "./index.php?page=lessons" },
+    { "name": "Activities", "url": "./index.php?page=activities" },
+    { "name": "Progress",   "url": "./index.php?page=progress" }
+  ]
+}
